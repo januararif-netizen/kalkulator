@@ -3,62 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator</title>
-
-  <!-- Font modern -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <title>Kalkulator Januar dan Gavra</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="kalkulator">
-    <input type="text" id="display" class="display" disabled />
+  <div class="container">
+    <div class="header">
+      <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+      <div class="menu-dropdown" id="menuDropdown">
+        <div class="menu-item" onclick="toggleHistory()"> History</div>
+        <div class="menu-item" onclick="clearHistory()"> Clear history</div>
+        <div class="menu-item" onclick="toggleThemeMenu()"> Choose theme ›</div>
+        <div class="theme-submenu" id="themeSubmenu">
+          <div class="theme-option" data-theme="dark" onclick="setTheme('dark')">
+            <span id="checkDark">✓</span> Dark
+          </div>
+          <div class="theme-option" data-theme="light" onclick="setTheme('light')">
+            <span id="checkLight" style="opacity: 0">✓</span> Light
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <div class="botton">
-      <button class="btn" onclick="appendValue('7')">7</button>
-      <button class="btn" onclick="appendValue('8')">8</button>
-      <button class="btn" onclick="appendValue('9')">9</button>
-      <button class="btn operator" onclick="appendValue('/')">÷</button>
+    <!-- History Panel -->
+    <div class="history-backdrop" id="historyBackdrop" onclick="toggleHistory()"></div>
+    <div class="history-panel" id="historyPanel">
+      <div class="history-header">
+        <h3>History</h3>
+        <button class="close-history" onclick="toggleHistory()">✕</button>
+      </div>
+      <div class="history-content" id="historyContent">
+        <p class="no-history">No calculation history</p>
+      </div>
+    </div>
 
-      <button class="btn" onclick="appendValue('4')">4</button>
-      <button class="btn" onclick="appendValue('5')">5</button>
-      <button class="btn" onclick="appendValue('6')">6</button>
-      <button class="btn operator" onclick="appendValue('*')">×</button>
+    <div class="kalkulator">
+      <div class="display-container">
+        <div class="expression" id="expression"></div>
+        <input type="text" id="display" class="display" value="0" disabled />
+      </div>
 
-      <button class="btn" onclick="appendValue('1')">1</button>
-      <button class="btn" onclick="appendValue('2')">2</button>
-      <button class="btn" onclick="appendValue('3')">3</button>
-      <button class="btn operator" onclick="appendValue('-')">−</button>
+      <div class="slider-container">
+        <div class="slider-wrapper" id="sliderWrapper">
+          <!-- Slide 1: Basic Calculator -->
+          <div class="slide">
+            <div class="botton">
+              <button class="btn clear" onclick="clearAll()">AC</button>
+              <button class="btn function" onclick="appendValue('()')">( )</button>
+              <button class="btn function" onclick="appendValue('%')">%</button>
+              <button class="btn operator" onclick="appendValue('/')">÷</button>
 
-      <button class="btn" onclick="appendValue('0')">0</button>
-      <button class="btn" onclick="appendValue('.')">.</button>
-      <button class="btn operator" onclick="calculate()">=</button>
-      <button class="btn operator" onclick="appendValue('+')">+</button>
+              <button class="btn number" onclick="appendValue('7')">7</button>
+              <button class="btn number" onclick="appendValue('8')">8</button>
+              <button class="btn number" onclick="appendValue('9')">9</button>
+              <button class="btn operator" onclick="appendValue('*')">×</button>
 
-      <button class="btn clear" onclick="clearDisplay()">Hapus</button>
+              <button class="btn number" onclick="appendValue('4')">4</button>
+              <button class="btn number" onclick="appendValue('5')">5</button>
+              <button class="btn number" onclick="appendValue('6')">6</button>
+              <button class="btn operator" onclick="appendValue('-')">−</button>
+
+              <button class="btn number" onclick="appendValue('1')">1</button>
+              <button class="btn number" onclick="appendValue('2')">2</button>
+              <button class="btn number" onclick="appendValue('3')">3</button>
+              <button class="btn operator" onclick="appendValue('+')">+</button>
+
+              <button class="btn number" onclick="appendValue('0')">0</button>
+              <button class="btn number" onclick="appendValue('.')">.</button>
+              <button class="btn backspace" onclick="backspace()">⌫</button>
+              <button class="btn equals" onclick="calculate()">=</button>
+            </div>
+          </div>
+
+          <!-- Slide 2: Functions -->
+          <div class="slide">
+            <div class="botton">
+              <button class="btn function" onclick="appendFunction('sqrt')">√</button>
+              <button class="btn function" onclick="appendValue('π')">π</button>
+              <button class="btn function" onclick="appendFunction('pow')">x^y</button>
+              <button class="btn function" onclick="appendFunction('factorial')">!</button>
+
+              <button class="btn function deg-rad" onclick="toggleDegRad()" id="degRadBtn">Deg</button>
+              <button class="btn function" onclick="appendTrig('sin')">sin</button>
+              <button class="btn function" onclick="appendTrig('cos')">cos</button>
+              <button class="btn function" onclick="appendTrig('tan')">tan</button>
+
+              <button class="btn function" onclick="toggleInv()" id="invBtn">Inv</button>
+              <button class="btn function" onclick="appendValue('e')">e</button>
+              <button class="btn function" onclick="appendFunction('ln')">ln</button>
+              <button class="btn function" onclick="appendFunction('log')">log</button>
+
+              <button class="btn function" onclick="appendFunction('abs')">|x|</button>
+              <button class="btn function" onclick="appendFunction('floor')">⌊x⌋</button>
+              <button class="btn function" onclick="appendFunction('ceil')">⌈x⌉</button>
+              <button class="btn function" onclick="appendFunction('round')">round</button>
+
+              <button class="btn function" onclick="appendFunction('random')">rand</button>
+              <button class="btn function" onclick="appendValue('(')">( </button>
+              <button class="btn function" onclick="appendValue(')')">)</button>
+              <button class="btn function" onclick="appendValue(',')"> , </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-indicators">
+        <div class="indicator active" onclick="goToSlide(0)"></div>
+        <div class="indicator" onclick="goToSlide(1)"></div>
+      </div>
     </div>
   </div>
-  <script src="mine.js"></script>
 
-  <script>
-    const display = document.getElementById('display');
-
-    function appendValue(value) {
-      display.value += value;
-    }
-
-    function clearDisplay() {
-      display.value = '';
-    }
-
-    function calculate() {
-      try {
-        display.value = eval(display.value);
-      } catch {
-        display.value = 'Error';
-      }
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
